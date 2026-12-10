@@ -1,0 +1,17 @@
+﻿services:
+  - type: web
+    name: manman-shiguang
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: deepseek-flash
+      - key: OPENAI_BASE_URL
+        value: https://api.deepseek.com
