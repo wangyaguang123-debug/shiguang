@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertCircle,
   CalendarPlus,
   KeyRound,
@@ -38,8 +38,9 @@ function formatAssistantText(content: string) {
   })
 }
 
-export default function AiConcierge({ city, onPlanReady }: { city: City | null; onPlanReady: (plan: AiPlan) => void }) {
-  const [open, setOpen] = useState(false)
+export default function AiConcierge({ city, onPlanReady, embedded = false }: { city: City | null; onPlanReady: (plan: AiPlan) => void; embedded?: boolean }) {
+  const [open, setOpen] = useState(embedded)
+  const visible = embedded || open
   const [health, setHealth] = useState<HealthState>('checking')
   const [weather, setWeather] = useState<WeatherData | null>(null)
   const [messages, setMessages] = useState<UiMessage[]>(() => {
@@ -90,18 +91,18 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
   }, [messages])
 
   useEffect(() => {
-    if (open) void checkHealth()
-  }, [open])
+    if (visible) void checkHealth()
+  }, [visible])
 
   useEffect(() => {
-    if (!open) return
+    if (!visible || embedded) return
     window.setTimeout(() => inputRef.current?.focus(), 120)
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape' && !embedded) setOpen(false)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [open])
+  }, [visible, embedded])
 
   useEffect(() => () => abortRef.current?.abort(), [])
 
@@ -116,10 +117,10 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
   }, [])
 
   useEffect(() => {
-    if (!open) return
+    if (!visible) return
     const container = messagesRef.current
     if (container) container.scrollTop = container.scrollHeight
-  }, [messages, open])
+  }, [messages, visible])
 
   const updateMessage = (id: string, updater: (content: string) => string, streaming?: boolean) => {
     setMessages((current) =>
@@ -290,7 +291,7 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
 
   return (
     <>
-      {!open && (
+      {!embedded && !open && (
         <button type="button" className="ai-fab" onClick={() => setOpen(true)} aria-label="打开 AI 旅行问答">
           <span className="ai-fab-icon"><MessageCircle size={21} /></span>
           <span><strong>AI 旅行搭子</strong><small>问美食 · 问路线 · 问避坑</small></span>
@@ -298,8 +299,8 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
         </button>
       )}
 
-      {open && (
-        <section className="ai-panel" role="dialog" aria-label="AI 旅行问答" aria-modal="false">
+      {visible && (
+        <section className={`ai-panel${embedded ? ' ai-panel--embedded' : ''}`} role="dialog" aria-label="AI 旅行问答" aria-modal="false">
           <header className="ai-panel-header">
             <div className="ai-title">
               <span className="ai-avatar"><Sparkles size={19} /></span>
@@ -317,9 +318,11 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
               >
                 <i /> {statusLabel}
               </button>
-              <button type="button" className="ai-close" onClick={() => setOpen(false)} aria-label="关闭 AI 问答">
-                <X size={18} />
-              </button>
+              {!embedded && (
+                <button type="button" className="ai-close" onClick={() => setOpen(false)} aria-label="关闭 AI 问答">
+                  <X size={18} />
+                </button>
+              )}
             </div>
           </header>
 
@@ -417,6 +420,7 @@ export default function AiConcierge({ city, onPlanReady }: { city: City | null; 
     </>
   )
 }
+
 
 
 

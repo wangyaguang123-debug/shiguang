@@ -1,4 +1,5 @@
-﻿import type { Attraction, AttractionCategory, City, Food } from './types'
+﻿import { EXTRA_CITIES } from './data-extra'
+import type { Attraction, AttractionCategory, City, Food } from './types'
 
 const food = (
   id: string,
@@ -21,7 +22,7 @@ const spot = (
   bestTime: string,
 ): Attraction => ({ id, name, category, duration, ticket, area, description, bestTime })
 
-export const CITIES: City[] = [
+const BASE_CITIES: City[] = [
   {
     id: 'beijing',
     name: '北京',
@@ -287,6 +288,8 @@ export const CITIES: City[] = [
     tips: ['南京博物院和中山陵等热门点需提前预约。', '秋天梧桐和桂花最美，但早晚偏凉。', '夫子庙夜间人多，注意随身物品。'],
   },
 ]
+
+export const CITIES: City[] = [...BASE_CITIES, ...EXTRA_CITIES]
 
 export const INTERESTS = ['人文', '自然', '拍照', '亲子', '美食'] as const
 export const PACES = ['轻松', '适中', '紧凑'] as const

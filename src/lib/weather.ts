@@ -32,6 +32,22 @@ const CITY_COORDINATES: Record<string, { latitude: number; longitude: number; ti
   chongqing: { latitude: 29.563, longitude: 106.5516, timezone: 'Asia/Shanghai' },
   guangzhou: { latitude: 23.1291, longitude: 113.2644, timezone: 'Asia/Shanghai' },
   nanjing: { latitude: 32.0603, longitude: 118.7969, timezone: 'Asia/Shanghai' },
+  shenzhen: { latitude: 22.5431, longitude: 114.0579, timezone: 'Asia/Shanghai' },
+  suzhou: { latitude: 31.2989, longitude: 120.5853, timezone: 'Asia/Shanghai' },
+  wuhan: { latitude: 30.5928, longitude: 114.3055, timezone: 'Asia/Shanghai' },
+  changsha: { latitude: 28.2282, longitude: 112.9388, timezone: 'Asia/Shanghai' },
+  xiamen: { latitude: 24.4798, longitude: 118.0894, timezone: 'Asia/Shanghai' },
+  qingdao: { latitude: 36.0671, longitude: 120.3826, timezone: 'Asia/Shanghai' },
+  dalian: { latitude: 38.914, longitude: 121.6147, timezone: 'Asia/Shanghai' },
+  kunming: { latitude: 25.0389, longitude: 102.7183, timezone: 'Asia/Shanghai' },
+  dali: { latitude: 25.6065, longitude: 100.2676, timezone: 'Asia/Shanghai' },
+  lijiang: { latitude: 26.8721, longitude: 100.2299, timezone: 'Asia/Shanghai' },
+  guilin: { latitude: 25.2736, longitude: 110.29, timezone: 'Asia/Shanghai' },
+  sanya: { latitude: 18.2528, longitude: 109.5119, timezone: 'Asia/Shanghai' },
+  harbin: { latitude: 45.8038, longitude: 126.535, timezone: 'Asia/Shanghai' },
+  luoyang: { latitude: 34.6197, longitude: 112.454, timezone: 'Asia/Shanghai' },
+  zhangjiajie: { latitude: 29.117, longitude: 110.4792, timezone: 'Asia/Shanghai' },
+  lhasa: { latitude: 29.652, longitude: 91.1721, timezone: 'Asia/Shanghai' },
 }
 
 export function getCityCoordinates(cityId: string) {

@@ -1,9 +1,11 @@
-﻿import {
+import {
   ArrowRight,
   Baby,
+  CalendarDays,
   Camera,
   Check,
   Clock3,
+  CloudSun,
   Compass,
   Copy,
   ExternalLink,
@@ -25,6 +27,8 @@
   Zap,
 } from 'lucide-react'
 import {
+  lazy,
+  Suspense,
   useEffect,
   useMemo,
   useRef,
@@ -35,7 +39,6 @@ import {
 } from 'react'
 import AiConcierge from './components/AiConcierge'
 import CityWeather from './components/CityWeather'
-import ItineraryCard from './components/ItineraryCard'
 import ProfileDrawer from './components/ProfileDrawer'
 import { CITIES } from './lib/data'
 import { decodeSharedPlan, type AiPlan } from './lib/itinerary'
@@ -57,6 +60,8 @@ import type {
   Interest,
   Pace,
 } from './lib/types'
+
+const ItineraryCard = lazy(() => import('./components/ItineraryCard'))
 
 const INTEREST_OPTIONS: Array<{ value: Interest; icon: ReactNode }> = [
   { value: '人文', icon: <Landmark size={16} /> },
@@ -642,7 +647,7 @@ export default function App() {
           <button
             type="button"
             className="nav-ai-link"
-            onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+            onClick={() => { document.getElementById('ai-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); window.dispatchEvent(new CustomEvent('open-ai-chat')) }}
           >
             AI 问答
           </button>
@@ -659,29 +664,34 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero section-shell">
-          <div className="hero-copy">
-            <span className="eyebrow"><span /> AI-POWERED TRAVEL COMPANION</span>
-            <h1>旅行，<br /><em>先问 AI。</em></h1>
-            <p className="hero-intro">告诉 AI 旅行搭子你想怎么玩。它会结合城市美食、景点、行程节奏和实时天气，直接给出可执行的建议。</p>
-            <AiLaunchPad />
-            <div className="secondary-city-search">
-              <span>或者，直接搜索一座城市</span>
-              <SearchExperience onSelect={selectCity} compact />
-            </div>
-            <div className="hero-proof">
-              <div><strong>08</strong><span>精选目的地</span></div>
-              <div><strong>40+</strong><span>当地风味</span></div>
-              <div><strong>1 min</strong><span>生成路线</span></div>
+        <section className="hero ai-hero section-shell" id="ai-studio">
+          <div className="ai-hero-copy">
+            <span className="eyebrow"><span /> AI TRAVEL STUDIO</span>
+            <h1>想去哪里，<br /><em>直接问 AI。</em></h1>
+            <p className="hero-intro">一座城市的美食、景点、天气、交通、预约和联游计划，都可以从一句话开始。当前城市只作为参考，你可以问任何地方。</p>
+            <div className="ai-hero-capabilities" aria-label="AI 能力">
+              <span><Sparkles size={14} /> 任意城市问答</span>
+              <span><CloudSun size={14} /> 实时天气</span>
+              <span><TrainFront size={14} /> 交通路线</span>
+              <span><CalendarDays size={14} /> AI 行程卡</span>
+              <span><ShieldCheck size={14} /> 官方预约</span>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="hero-note hero-note--top">LOCAL PICKS<br />JUST FOR YOU</div>
-            <CityPoster city={selectedCity ?? CITIES[2]} />
-            <div className="hero-note hero-note--bottom">
-              <Search size={15} />
-              <span>从一个地名开始</span>
+
+          <AiConcierge city={selectedCity} onPlanReady={setActivePlan} embedded />
+
+          <div className="ai-hero-searchcard">
+            <div>
+              <span>选一座城市开始浏览</span>
+              <small>AI 会自动带入当地美食、景点、天气、交通和预约信息。</small>
             </div>
+            <SearchExperience onSelect={selectCity} compact />
+          </div>
+
+          <div className="hero-proof hero-proof--centered">
+            <div><strong>{String(CITIES.length).padStart(2, '0')}</strong><span>热门目的地</span></div>
+            <div><strong>{CITIES.length * 5}+</strong><span>当地风味</span></div>
+            <div><strong>5</strong><span>实时旅行工具</span></div>
           </div>
         </section>
 
@@ -690,7 +700,7 @@ export default function App() {
             <div className="section-heading destinations-heading">
               <div>
                 <span className="section-kicker">CURATED DESTINATIONS</span>
-                <h2>从这 8 座城市<br /><em>开始漫游。</em></h2>
+                <h2>从这 {CITIES.length} 座城市<br /><em>开始漫游。</em></h2>
               </div>
               <p>每座城市都准备了有当地气质的味道与路线。点击卡片，立刻打开目的地。</p>
             </div>
@@ -752,8 +762,6 @@ export default function App() {
         </div>
       </main>
 
-      <AiConcierge city={selectedCity} onPlanReady={setActivePlan} />
-
       <ProfileDrawer
         open={profileOpen}
         plans={savedPlans}
@@ -784,6 +792,7 @@ export default function App() {
     </div>
   )
 }
+
 
 
 

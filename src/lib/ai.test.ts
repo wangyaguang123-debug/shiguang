@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { compactCityContext, getQuickPrompts, buildCityDirectory } from './ai'
 import { getCityById } from './travel'
 
@@ -36,10 +36,11 @@ describe('getQuickPrompts', () => {
 describe('buildCityDirectory', () => {
   it('exposes every curated city for cross-city questions', () => {
     const directory = buildCityDirectory()
-    expect(directory).toHaveLength(8)
+    expect(directory).toHaveLength(24)
     expect(directory.map((city) => city.name)).toEqual(
-      expect.arrayContaining(['北京', '上海', '成都', '杭州']),
+      expect.arrayContaining(['北京', '上海', '成都', '杭州', '深圳', '哈尔滨', '拉萨']),
     )
     expect(directory[0].topAttractions.length).toBeLessThanOrEqual(3)
   })
 })
+

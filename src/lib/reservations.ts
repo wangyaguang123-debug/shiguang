@@ -12,6 +12,22 @@ export const RESERVATION_PORTALS: Record<string, ReservationPortal> = {
   chongqing: { name: '重庆文旅官方入口', url: 'https://whlyw.cq.gov.cn/' },
   guangzhou: { name: '广州文旅官方入口', url: 'https://wglj.gz.gov.cn/' },
   nanjing: { name: '南京文旅官方入口', url: 'https://wlj.nanjing.gov.cn/' },
+  shenzhen: { name: '深圳文旅官方入口', url: 'https://wtl.sz.gov.cn/' },
+  suzhou: { name: '苏州文旅官方入口', url: 'https://wglj.suzhou.gov.cn/' },
+  wuhan: { name: '武汉文旅官方入口', url: 'https://wlj.wuhan.gov.cn/' },
+  changsha: { name: '长沙市政府官方入口', url: 'https://www.changsha.gov.cn/' },
+  xiamen: { name: '厦门文旅官方入口', url: 'https://wlj.xm.gov.cn/' },
+  qingdao: { name: '青岛市政府官方入口', url: 'https://www.qingdao.gov.cn/' },
+  dalian: { name: '大连文旅官方入口', url: 'https://wlj.dl.gov.cn/' },
+  kunming: { name: '昆明市政府官方入口', url: 'https://www.km.gov.cn/' },
+  dali: { name: '大理州政府官方入口', url: 'https://www.dali.gov.cn/' },
+  lijiang: { name: '丽江市政府官方入口', url: 'https://www.lijiang.gov.cn/' },
+  guilin: { name: '桂林文旅官方入口', url: 'https://wglj.guilin.gov.cn/' },
+  sanya: { name: '三亚市政府官方入口', url: 'https://www.sanya.gov.cn/' },
+  harbin: { name: '哈尔滨市政府官方入口', url: 'https://www.harbin.gov.cn/' },
+  luoyang: { name: '洛阳市政府官方入口', url: 'https://www.ly.gov.cn/' },
+  zhangjiajie: { name: '张家界市政府官方入口', url: 'https://www.zjj.gov.cn/' },
+  lhasa: { name: '拉萨文旅官方入口', url: 'https://wlj.lasa.gov.cn/' },
 }
 
 export const ATTRACTION_OFFICIAL_SITES: Record<string, ReservationPortal> = {
